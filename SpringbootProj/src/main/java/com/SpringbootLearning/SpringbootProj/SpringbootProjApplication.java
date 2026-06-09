@@ -19,16 +19,6 @@ public class SpringbootProjApplication {
 	}
 
 	@Bean
-	CommandLineRunner test(
-			@Value("${server.port:NOT_FOUND}") String port,
-			@Value("${spring.data.mongodb.uri:NOT_FOUND}") String uri) {
-
-		return args -> {
-			System.out.println("PORT = " + port);
-			System.out.println("URI = " + uri);
-		};
-	}
-	@Bean
 	public PlatformTransactionManager add(MongoDatabaseFactory dbFactory){
 		return new MongoTransactionManager(dbFactory);
 	}
